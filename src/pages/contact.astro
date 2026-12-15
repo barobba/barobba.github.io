@@ -1,0 +1,20 @@
+---
+import Base from '../layouts/Base.astro';
+import Todo from '../components/Todo.astro';
+import { site } from '../data/site';
+---
+<Base title="Contact" description={`Contact ${site.name}`}>
+  <h1>Contact</h1>
+  <p class="lead"><Todo>What you'd like to hear about, e.g. job opportunities, freelance work, or a friendly hello.</Todo></p>
+
+  <p>
+    Email: <a href={`mailto:${site.email}`}><Todo>{site.email}</Todo></a>
+  </p>
+
+  <h2>Elsewhere</h2>
+  <ul>
+    {site.links.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
+  </ul>
+
+  <!-- TODO: if you want a contact form, it needs a form service (e.g. Formspree) or a host with forms (e.g. Netlify). Decide once hosting is chosen. -->
+</Base>

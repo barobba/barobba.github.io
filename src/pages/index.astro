@@ -1,0 +1,30 @@
+---
+import Base from '../layouts/Base.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import Todo from '../components/Todo.astro';
+import { site } from '../data/site';
+import { projects } from '../data/projects';
+const featured = projects.filter((p) => p.featured);
+---
+<Base>
+  <section>
+    <p class="meta">Hi, I'm</p>
+    <h1>{site.name}</h1>
+    <p class="lead"><Todo>{site.tagline}</Todo></p>
+    <p>
+      <Todo>Two or three sentences on what you do now, the kind of work you're looking for, and who you help.</Todo>
+    </p>
+    <div class="actions">
+      <a class="button" href="/work/">See my work</a>
+      <a class="button secondary" href="/contact/">Get in touch</a>
+    </div>
+  </section>
+
+  <section>
+    <h2>Selected work</h2>
+    <div class="cards">
+      {featured.map((p) => <ProjectCard project={p} />)}
+    </div>
+    <p><a href="/work/">All projects →</a></p>
+  </section>
+</Base>
