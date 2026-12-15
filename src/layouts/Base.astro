@@ -1,12 +1,10 @@
 ---
 import '../styles/global.css';
-import { site, nav } from '../data/site';
+import { site } from '../data/site';
 
 interface Props { title?: string; description?: string }
-const { title, description = site.tagline } = Astro.props;
+const { title, description = `${site.name}, ${site.location}` } = Astro.props;
 const fullTitle = title ? `${title} · ${site.name}` : site.name;
-const path = Astro.url.pathname;
-const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWith(href));
 ---
 <!doctype html>
 <html lang="en">
@@ -18,31 +16,8 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWit
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   </head>
   <body>
-    <a class="skip" href="#main">Skip to content</a>
-    <header class="site-header">
-      <div class="wrap">
-        <a class="brand" href="/">{site.name}</a>
-        <nav aria-label="Main">
-          <ul>
-            {nav.map((item) => (
-              <li>
-                <a href={item.href} aria-current={isActive(item.href) ? 'page' : undefined}>{item.label}</a>
-              </li>
-            ))}
-          </ul>
-        </nav>
-      </div>
-    </header>
-    <main id="main" class="wrap">
+    <main class="wrap">
       <slot />
     </main>
-    <footer class="site-footer">
-      <div class="wrap">
-        <p>© {new Date().getFullYear()} {site.name}</p>
-        <ul>
-          {site.links.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
-        </ul>
-      </div>
-    </footer>
   </body>
 </html>

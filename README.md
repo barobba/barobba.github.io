@@ -1,33 +1,13 @@
 # Biagio Arobba — personal website
 
-A small, mostly professional personal site with one personal page. Built with [Astro](https://astro.build) as a fully static site: no server, no database, no JavaScript shipped to visitors.
+A deliberately minimal one-page site: name, location and a LinkedIn link. Built with [Astro](https://astro.build) as a fully static site, with no server and no JavaScript shipped to visitors, so it is easy to grow into more pages later.
 
-## Pages
+## Where things are
 
-| Page | File | What goes there |
-| --- | --- | --- |
-| Home | `src/pages/index.astro` | Name, one-line tagline, short intro, featured projects |
-| About | `src/pages/about.astro` | Bio, experience, skills |
-| Work | `src/pages/work.astro` | All projects, from `src/data/projects.ts` |
-| Personal | `src/pages/personal.astro` | Interests and life outside work |
-| Contact | `src/pages/contact.astro` | Email and links |
-
-Shared details (name, tagline, email, social links, menu) live in `src/data/site.ts`. Projects live in `src/data/projects.ts`; set `featured: true` to show one on the home page.
-
-## Placeholder content
-
-Everything written for you is a guess. Each guess is marked:
-
-- In page files, with the `<Todo>` component. It shows as yellow highlighted text with a **TODO:** label, so it can't go live unnoticed.
-- In data files and comments, with `TODO`.
-
-List every remaining placeholder with:
-
-```sh
-npm run check:todos
-```
-
-When you replace text, remove its `<Todo>` wrapper too.
+- `src/data/site.ts`: name, location and links. Edit this to change what the page shows.
+- `src/pages/index.astro`: the home page.
+- `src/layouts/Base.astro` and `src/styles/global.css`: page shell and styles.
+- Add a page by creating another file in `src/pages/`, e.g. `src/pages/about.astro` becomes `/about/`.
 
 ## Run it locally
 
