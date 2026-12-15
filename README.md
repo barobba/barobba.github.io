@@ -22,4 +22,4 @@ npm run preview   # serves dist/ to check the build
 
 ## Deploying
 
-Not set up yet: no host or domain has been chosen. The `dist/` folder works on any static host, such as GitHub Pages, Netlify, Vercel or Cloudflare Pages. Once a domain is picked, set `site` in `astro.config.mjs`.
+The site is hosted on GitHub Pages at https://barobba.github.io. Every push to `main` runs `.github/workflows/deploy.yml`, which builds the site and publishes it. You can also run it by hand from the Actions tab. In the repo's Settings › Pages, Source must be set to "GitHub Actions".

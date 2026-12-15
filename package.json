@@ -7,7 +7,7 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "check:todos": "grep -rn TODO src astro.config.mjs || true"
+    "check:todos": "grep -rn TODO src || true"
   },
   "dependencies": {
     "astro": "^7.5.1"

@@ -1,5 +1,7 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
 
-// TODO: set `site` to the real domain once one is chosen, e.g. 'https://example.com'.
-export default defineConfig({});
+// Served by GitHub Pages at the root of barobba.github.io, so no base path is needed.
+export default defineConfig({
+  site: 'https://barobba.github.io',
+});
